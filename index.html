@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدليل التفاعلي لمضخة الأنسولين Tandem t:slim X2 | Basal-IQ & Tandem Source</title>
+    <!-- خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        medDark: '#0F2D4A',
+                        medTeal: '#0D9488',
+                        medTealLight: '#14B8A6',
+                        medBg: '#F8FAFC',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+        /* تأثيرات تفاعلية لخريطة الجسم */
+        .body-hotspot {
+            cursor: pointer;
+            transition: all 0.25s ease-in-out;
+        }
+        .body-hotspot:hover {
+            fill: #0D9488;
+            fill-opacity: 0.7;
+            transform: scale(1.04);
+            transform-origin: center;
+        }
+        .body-hotspot.active {
+            fill: #0F2D4A;
+            fill-opacity: 0.85;
+            stroke: #14B8A6;
+            stroke-width: 2.5px;
+        }
+        /* حركة ناعمة للـ Accordion */
+        .accordion-content {
+            transition: max-height 0.35s ease-out, opacity 0.35s ease-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .accordion-item.open .accordion-content {
+            max-height: 400px;
+            opacity: 1;
+        }
+        .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+        /* شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94A3B8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0F2D4A;
+        }
+    </style>
+</head>
+<body class="bg-medBg text-slate-800 antialiased selection:bg-medTeal selection:text-white">
+
+    <!-- 1. شريط التنقل العلوي الثابت (Sticky Navbar) -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- الشعار -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-medDark to-medTeal flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <rect x="6" y="3" width="12" height="18" rx="3" stroke-width="2"></rect>
+                            <rect x="8.5" y="6" width="7" height="8" rx="1" stroke-width="1.5" fill="currentColor" fill-opacity="0.2"></rect>
+                            <circle cx="12" cy="17.5" r="1.2" fill="currentColor"></circle>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-lg font-extrabold text-medDark leading-tight">Tandem t:slim X2</div>
+                        <div class="text-xs font-medium text-medTeal">الدليل التثقيفي التفاعلي للمريض</div>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل لسطح المكتب -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <a href="#setup-steps" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-medTeal hover:bg-slate-100 transition-colors">خطوات التركيب</a>
+                    <a href="#body-map" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-medTeal hover:bg-slate-100 transition-colors">مواقع الحقن</a>
+                    <a href="#alarms-guide" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-medTeal hover:bg-slate-100 transition-colors">دليل الإنذارات</a>
+                    <a href="#basal-iq" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-medTeal hover:bg-slate-100 transition-colors">Basal-IQ & Source</a>
+                    <a href="#faq" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-medTeal hover:bg-slate-100 transition-colors">الأسئلة الشائعة</a>
+                </nav>
+
+                <!-- زر القائمة للجوال -->
+                <div class="flex items-center gap-2">
+                    <a href="#alarms-guide" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-medDark text-white text-sm font-bold hover:bg-medTeal transition-colors shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        بحث في الرموز
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="فتح القائمة" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 border border-slate-200 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للجوال -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-2 shadow-lg">
+            <a href="#setup-steps" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-medTeal">خطوات التركيب والتشغيل</a>
+            <a href="#body-map" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-medTeal">خريطة مواقع الحقن</a>
+            <a href="#alarms-guide" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-medTeal">دليل الإنذارات والرموز</a>
+            <a href="#basal-iq" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-medTeal">تقنية Basal-IQ و Tandem Source</a>
+            <a href="#faq" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-medTeal">الأسئلة الشائعة</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. قسم المقدمة (Hero Section) -->
+        <section id="hero" class="relative overflow-hidden bg-gradient-to-br from-medDark via-[#133A5E] to-[#0D5B66] text-white py-16 sm:py-24">
+            <!-- أشكال زخرفية خلفية -->
+            <div class="absolute inset-0 opacity-10 pointer-events-none">
+                <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <circle cx="10" cy="20" r="25" fill="#14B8A6"></circle>
+                    <circle cx="90" cy="80" r="30" fill="#FFFFFF"></circle>
+                </svg>
+            </div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- النص الترحيبي -->
+                    <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-teal-200 text-sm font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+                            دليل تعليمي مبسط ومبني على أدلة المستخدم الرسمية
+                        </div>
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+                            تحكم بثقة ووعي في مضخة الأنسولين
+                            <span class="text-teal-300 block mt-2">Tandem t:slim X2</span>
+                        </h1>
+                        <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            مرجعك العربي التفاعلي لفهم خطوات تعبئة الخرطوشة ومجموعة التسريب، اختيار وتدوير مواقع الحقن الآمنة، تفسير الإنذارات والرموز، والاستفادة من تقنية <strong class="text-white">Basal-IQ</strong> ومنصة <strong class="text-white">Tandem Source</strong>.
+                        </p>
+
+                        <!-- أزرار الوصول السريع -->
+                        <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-2">
+                            <a href="#setup-steps" class="px-6 py-3.5 rounded-2xl bg-medTeal hover:bg-teal-500 text-white font-bold shadow-lg shadow-teal-900/30 transition-all hover:-translate-y-0.5 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                                </svg>
+                                خطوات التركيب
+                            </a>
+                            <a href="#body-map" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/25 text-white font-bold transition-all hover:-translate-y-0.5 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                خريطة مواقع الحقن
+                            </a>
+                            <a href="#alarms-guide" class="px-6 py-3.5 rounded-2xl bg-white text-medDark hover:bg-slate-100 font-bold transition-all hover:-translate-y-0.5 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                                </svg>
+                                دليل الإنذارات
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- رسم توضيحي لمضخة t:slim X2 -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-64 sm:w-72 bg-slate-900 rounded-[2.5rem] p-4 shadow-2xl border-4 border-slate-700/80">
+                            <!-- شاشة المضخة -->
+                            <div class="bg-gradient-to-b from-[#0A192F] to-[#112240] rounded-3xl p-4 border border-slate-700 text-white space-y-4">
+                                <div class="flex justify-between items-center text-[11px] text-slate-300 border-b border-slate-700/70 pb-2">
+                                    <span class="flex items-center gap-1 text-teal-400 font-bold">
+                                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"></path></svg>
+                                        Basal-IQ
+                                    </span>
+                                    <span>10:16 ص</span>
+                                    <span class="flex items-center gap-1">
+                                        <span class="inline-block w-4 h-2.5 border border-teal-400 rounded-sm p-[1px]"><span class="block w-full h-full bg-teal-400"></span></span>
+                                        95%
+                                    </span>
+                                </div>
+                                <div class="text-center py-3">
+                                    <div class="text-xs text-teal-300 font-semibold mb-1">قراءة الحساس الحالية</div>
+                                    <div class="text-4xl font-extrabold tracking-wider text-white flex items-center justify-center gap-1">
+                                        118
+                                        <span class="text-teal-400 text-xl">→</span>
+                                    </div>
+                                    <div class="text-[11px] text-slate-400 mt-1">mg/dL • ضمن النطاق</div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2 text-center">
+                                    <div class="bg-white/10 rounded-xl p-2">
+                                        <div class="text-[10px] text-slate-300">الخرطوشة</div>
+                                        <div class="text-sm font-bold text-teal-300">210 U</div>
+                                    </div>
+                                    <div class="bg-white/10 rounded-xl p-2">
+                                        <div class="text-[10px] text-slate-300">أنسولين نشط</div>
+                                        <div class="text-sm font-bold text-white">1.2 U</div>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2 pt-1">
+                                    <div class="bg-medTeal/90 rounded-xl py-2 text-center text-xs font-bold">بولس</div>
+                                    <div class="bg-slate-700/80 rounded-xl py-2 text-center text-xs font-bold">خيارات</div>
+                                </div>
+                            </div>
+                            <!-- زر التوقف/الشاشة -->
+                            <div class="w-12 h-1.5 bg-slate-600 rounded-full mx-auto mt-4"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقات المعلومات السريعة -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-14">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-teal-400/20 text-teal-300 flex items-center justify-center mb-3">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <rect x="5" y="2" width="14" height="20" rx="2" stroke-width="2"></rect>
+                                <path stroke-linecap="round" stroke-width="2" d="M12 18h.01"></path>
+                            </svg>
+                        </div>
+                        <div class="font-bold text-white text-base sm:text-lg">شاشة لمس ملونة</div>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">سهلة القراءة والاستخدام في جميع الإضاءات</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-teal-400/20 text-teal-300 flex items-center justify-center mb-3">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                            </svg>
+                        </div>
+                        <div class="font-bold text-white text-base sm:text-lg">سعة 300 وحدة</div>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">خرطوشة أنسولين بحجم صغير ومرونة عالية</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-teal-400/20 text-teal-300 flex items-center justify-center mb-3">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                        <div class="font-bold text-white text-base sm:text-lg">تقنية Basal-IQ</div>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">توقع الهبوط وإيقاف الضخ تلقائياً لحمايتك</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-teal-400/20 text-teal-300 flex items-center justify-center mb-3">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <div class="font-bold text-white text-base sm:text-lg">منصة Tandem Source</div>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">تقارير واضحة ومشاركة سهلة مع طبيبك</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. قسم خطوات التركيب والتشغيل التفاعلي -->
+        <section id="setup-steps" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-teal-50 text-medTeal font-bold text-sm mb-3">خطوة بخطوة</span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-medDark">خطوات التركيب والتشغيل التفاعلي</h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-lg">تنقل بين الخطوات الأربع لتتعرف على الطريقة الصحيحة والآمنة لتجهيز مضخة Tandem t:slim X2 ومجموعة التسريب.</p>
+            </div>
+
+            <!-- شريط الخطوات والتقدم -->
+            <div class="max-w-4xl mx-auto mb-10">
+                <div class="relative flex justify-between items-center">
+                    <!-- الخط الخلفي -->
+                    <div class="absolute top-1/2 left-0 right-0 h-1.5 bg-slate-200 -translate-y-1/2 rounded-full z-0"></div>
+                    <!-- خط التقدم النشط -->
+                    <div id="step-progress-bar" class="absolute top-1/2 right-0 h-1.5 bg-medTeal -translate-y-1/2 rounded-full z-0 transition-all duration-300" style="width: 0%;"></div>
+
+                    <!-- أزرار الخطوات -->
+                    <button data-step="0" class="step-btn relative z-10 flex flex-col items-center group focus:outline-none">
+                        <div class="step-circle w-12 h-12 rounded-2xl bg-medDark text-white font-extrabold flex items-center justify-center shadow-md border-4 border-white transition-all">1</div>
+                        <span class="text-xs sm:text-sm font-bold text-medDark mt-2 hidden sm:block">تعبئة الخرطوشة</span>
+                    </button>
+                    <button data-step="1" class="step-btn relative z-10 flex flex-col items-center group focus:outline-none">
+                        <div class="step-circle w-12 h-12 rounded-2xl bg-slate-200 text-slate-600 font-extrabold flex items-center justify-center shadow-sm border-4 border-white transition-all">2</div>
+                        <span class="text-xs sm:text-sm font-semibold text-slate-500 mt-2 hidden sm:block">تعبئة الأنبوب</span>
+                    </button>
+                    <button data-step="2" class="step-btn relative z-10 flex flex-col items-center group focus:outline-none">
+                        <div class="step-circle w-12 h-12 rounded-2xl bg-slate-200 text-slate-600 font-extrabold flex items-center justify-center shadow-sm border-4 border-white transition-all">3</div>
+                        <span class="text-xs sm:text-sm font-semibold text-slate-500 mt-2 hidden sm:block">تعبئة الكانيولا</span>
+                    </button>
+                    <button data-step="3" class="step-btn relative z-10 flex flex-col items-center group focus:outline-none">
+                        <div class="step-circle w-12 h-12 rounded-2xl bg-slate-200 text-slate-600 font-extrabold flex items-center justify-center shadow-sm border-4 border-white transition-all">4</div>
+                        <span class="text-xs sm:text-sm font-semibold text-slate-500 mt-2 hidden sm:block">بدء الضخ</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- بطاقة محتوى الخطوة الحالية -->
+            <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- الرسم التوضيحي SVG -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-slate-50 to-teal-50/60 p-8 flex items-center justify-center border-b lg:border-b-0 lg:border-l border-slate-100">
+                        <div id="step-svg-container" class="w-full max-w-[260px] aspect-square flex items-center justify-center">
+                            <!-- يتم حقن SVG هنا عبر JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- التعليمات والتفاصيل -->
+                    <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <span id="step-badge" class="px-3.5 py-1 rounded-full bg-medDark text-white text-xs font-bold">الخطوة 1 من 4</span>
+                                <span id="step-subtitle" class="text-sm font-semibold text-medTeal">Load Cartridge</span>
+                            </div>
+                            <h3 id="step-title" class="text-2xl font-extrabold text-medDark mb-4">تجهيز وتعبئة الخرطوشة</h3>
+                            <ul id="step-instructions" class="space-y-3 text-slate-700 leading-relaxed mb-6">
+                                <!-- يتم حقن القائمة هنا -->
+                            </ul>
+
+                            <!-- نصيحة سلامة مهمة -->
+                            <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-4 flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-bold text-amber-900 mb-0.5">نصيحة سلامة مهمة</div>
+                                    <p id="step-safety" class="text-xs sm:text-sm text-amber-800 leading-relaxed"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- أزرار السابق / التالي -->
+                        <div class="flex items-center justify-between pt-8 mt-6 border-t border-slate-100">
+                            <button id="prev-step-btn" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                السابق
+                            </button>
+                            <button id="next-step-btn" class="px-6 py-2.5 rounded-xl bg-medTeal text-white font-bold text-sm hover:bg-teal-600 transition-colors shadow-sm flex items-center gap-2">
+                                التالي
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. خريطة مواقع الحقن التفاعلية (Infusion Site Body Map) -->
+        <section id="body-map" class="py-16 sm:py-24 bg-white border-y border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-teal-50 text-medTeal font-bold text-sm mb-3">خريطة تفاعلية</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-medDark">مواقع الحقن وتدوير أماكن التسريب</h2>
+                    <p class="text-slate-600 mt-3 text-base sm:text-lg">انقر على أي منطقة مظللة في الجسم (الأمامي أو الخلفي) لمعرفة سرعة الامتصاص، المسافة الآمنة، ونصائح تدوير المواقع.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- رسومات الجسم البشري SVG -->
+                    <div class="lg:col-span-7 bg-medBg rounded-3xl p-6 sm:p-8 border border-slate-200/80">
+                        <div class="grid grid-cols-2 gap-4 sm:gap-8 text-center">
+                            <!-- الواجهة الأمامية -->
+                            <div>
+                                <div class="text-sm font-bold text-medDark mb-3 bg-white inline-block px-4 py-1 rounded-full border border-slate-200">الجهة الأمامية</div>
+                                <svg viewBox="0 0 180 340" class="w-full max-w-[200px] mx-auto drop-shadow-sm">
+                                    <!-- شكل الجسم الأمامي -->
+                                    <g fill="#E2E8F0" stroke="#94A3B8" stroke-width="2">
+                                        <!-- الرأس -->
+                                        <circle cx="90" cy="34" r="22"/>
+                                        <!-- الرقبة -->
+                                        <rect x="81" y="54" width="18" height="14" rx="4"/>
+                                        <!-- الجذع -->
+                                        <path d="M52,72 C52,66 128,66 128,72 L132,165 C132,175 122,182 115,182 L65,182 C58,182 48,175 48,165 Z"/>
+                                        <!-- الذراع الأيمن -->
+                                        <path d="M52,74 L32,145 C29,153 38,158 43,150 L56,105"/>
+                                        <!-- الذراع الأيسر -->
+                                        <path d="M128,74 L148,145 C151,153 142,158 137,150 L124,105"/>
+                                        <!-- الساق اليمنى -->
+                                        <path d="M56,182 L52,300 C52,310 68,312 72,300 L86,200"/>
+                                        <!-- الساق اليسرى -->
+                                        <path d="M124,182 L128,300 C128,310 112,312 108,300 L94,200"/>
+                                    </g>
+                                    <!-- السرة -->
+                                    <circle cx="90" cy="145" r="2.5" fill="#64748B"/>
+                                    <!-- مناطق النقر: البطن -->
+                                    <path data-site="abdomen" class="body-hotspot active" d="M62,126 C70,120 110,120 118,126 L120,160 C110,168 70,168 60,160 Z" fill="#0D9488" fill-opacity="0.45" stroke="#0F2D4A" stroke-width="1.5"/>
+                                    <!-- مناطق النقر: الفخذين -->
+                                    <rect data-site="thighs" class="body-hotspot" x="56" y="198" width="24" height="58" rx="10" fill="#0D9488" fill-opacity="0.35" stroke="#0F2D4A" stroke-width="1.5"/>
+                                    <rect data-site="thighs" class="body-hotspot" x="100" y="198" width="24" height="58" rx="10" fill="#0D9488" fill-opacity="0.35" stroke="#0F2D4A" stroke-width="1.5"/>
+                                    <text x="90" y="150" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFFFFF" class="pointer-events-none">البطن</text>
+                                </svg>
+                            </div>
+
+                            <!-- الواجهة الخلفية -->
+                            <div>
+                                <div class="text-sm font-bold text-medDark mb-3 bg-white inline-block px-4 py-1 rounded-full border border-slate-200">الجهة الخلفية</div>
+                                <svg viewBox="0 0 180 340" class="w-full max-w-[200px] mx-auto drop-shadow-sm">
+                                    <g fill="#E2E8F0" stroke="#94A3B8" stroke-width="2">
+                                        <circle cx="90" cy="34" r="22"/>
+                                        <rect x="81" y="54" width="18" height="14" rx="4"/>
+                                        <path d="M52,72 C52,66 128,66 128,72 L132,165 C132,175 122,182 115,182 L65,182 C58,182 48,175 48,165 Z"/>
+                                        <path d="M52,74 L32,145 C29,153 38,158 43,150 L56,105"/>
+                                        <path d="M128,74 L148,145 C151,153 142,158 137,150 L124,105"/>
+                                        <path d="M56,182 L52,300 C52,310 68,312 72,300 L86,200"/>
+                                        <path d="M124,182 L128,300 C128,310 112,312 108,300 L94,200"/>
+                                    </g>
+                                    <!-- مناطق النقر: خلف الذراعين -->
+                                    <rect data-site="arms" class="body-hotspot" x="34" y="88" width="15" height="38" rx="7" fill="#0D9488" fill-opacity="0.35" stroke="#0F2D4A" stroke-width="1.5" transform="rotate(14 41 107)"/>
+                                    <rect data-site="arms" class="body-hotspot" x="131" y="88" width="15" height="38" rx="7" fill="#0D9488" fill-opacity="0.35" stroke="#0F2D4A" stroke-width="1.5" transform="rotate(-14 138 107)"/>
+                                    <!-- مناطق النقر: أعلى الأرداف / أسفل الظهر -->
+                                    <path data-site="buttocks" class="body-hotspot" d="M56,162 C68,156 112,156 124,162 L126,192 C110,200 70,200 54,192 Z" fill="#0D9488" fill-opacity="0.35" stroke="#0F2D4A" stroke-width="1.5"/>
+                                    <text x="90" y="180" text-anchor="middle" font-size="9" font-weight="bold" fill="#0F2D4A" class="pointer-events-none">الأرداف/أسفل الظهر</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- أزرار اختيار سريعة للجوال -->
+                        <div class="flex flex-wrap justify-center gap-2 mt-6 pt-6 border-t border-slate-200/80">
+                            <button data-site="abdomen" class="site-pill px-4 py-2 rounded-xl text-sm font-bold bg-medDark text-white transition-colors">البطن</button>
+                            <button data-site="buttocks" class="site-pill px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-medTeal transition-colors">أعلى الأرداف / أسفل الظهر</button>
+                            <button data-site="thighs" class="site-pill px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-medTeal transition-colors">الفخذين</button>
+                            <button data-site="arms" class="site-pill px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-medTeal transition-colors">خلف الذراعين</button>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة تفاصيل الموقع المختار -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-lg shadow-slate-200/50 space-y-6">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                                <div>
+                                    <div class="text-xs font-bold text-medTeal uppercase tracking-wide">تفاصيل الموقع المختار</div>
+                                    <h3 id="site-title" class="text-2xl font-extrabold text-medDark mt-1">البطن (Abdomen)</h3>
+                                </div>
+                                <span id="site-speed-badge" class="px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">امتصاص سريع</span>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="bg-slate-50 rounded-2xl p-4">
+                                    <div class="text-xs font-bold text-slate-500 mb-1">سرعة امتصاص الأنسولين</div>
+                                    <p id="site-absorption" class="text-sm font-semibold text-slate-800"></p>
+                                </div>
+                                <div class="bg-slate-50 rounded-2xl p-4">
+                                    <div class="text-xs font-bold text-slate-500 mb-1">المسافة الآمنة والموضع الصحيح</div>
+                                    <p id="site-distance" class="text-sm text-slate-700 leading-relaxed"></p>
+                                </div>
+                                <div class="bg-teal-50/70 rounded-2xl p-4 border border-teal-100">
+                                    <div class="text-xs font-bold text-medTeal mb-1">نصائح التدوير لتجنب تضخم الأنسجة (Lipohypertrophy)</div>
+                                    <p id="site-rotation" class="text-sm text-slate-700 leading-relaxed"></p>
+                                </div>
+                                <div class="bg-rose-50/70 rounded-2xl p-4 border border-rose-100">
+                                    <div class="text-xs font-bold text-rose-700 mb-1">متى يجب تجنب هذه المنطقة؟</div>
+                                    <p id="site-avoid" class="text-sm text-rose-900 leading-relaxed"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. دليل الإنذارات والتنبيهات والرموز القابل للبحث -->
+        <section id="alarms-guide" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-teal-50 text-medTeal font-bold text-sm mb-3">بحث فوري</span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-medDark">دليل الإنذارات والتنبيهات والرموز</h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-lg">ابحث باسم التنبيه أو اختر الفئة لمعرفة معنى الرمز وخطوات التصرف الفورية.</p>
+            </div>
+
+            <!-- شريط البحث وأزرار الفلترة -->
+            <div class="max-w-4xl mx-auto mb-10 space-y-4">
+                <div class="relative">
+                    <svg class="w-5 h-5 text-slate-400 absolute right-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <input id="alarm-search" type="text" placeholder="ابحث هنا... مثال: انسداد، بطارية، حساس، خرطوشة، Occlusion" class="w-full pr-12 pl-4 py-4 rounded-2xl bg-white border border-slate-200 shadow-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-medTeal focus:border-medTeal transition-all">
+                </div>
+
+                <!-- أزرار التصنيف -->
+                <div class="flex flex-wrap justify-center gap-2">
+                    <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-medDark text-white shadow-sm transition-colors">الكل</button>
+                    <button data-filter="critical" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-rose-300 transition-colors">إنذارات حرجة</button>
+                    <button data-filter="alert" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-amber-300 transition-colors">تنبيهات</button>
+                    <button data-filter="cgm" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-medTeal transition-colors">رموز الشاشة والحساس</button>
+                    <button data-filter="power" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-blue-300 transition-colors">البطارية والخرطوشة</button>
+                </div>
+            </div>
+
+            <!-- شبكة البطاقات -->
+            <div id="alarms-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- يتم حقن البطاقات عبر JavaScript -->
+            </div>
+
+            <!-- رسالة عدم وجود نتائج -->
+            <div id="no-alarms-msg" class="hidden text-center py-12 bg-white rounded-3xl border border-slate-200 mt-6">
+                <p class="text-slate-500 font-semibold text-lg">لا توجد نتائج مطابقة لبحثك. جرب كلمات أخرى مثل "انسداد" أو "بطارية".</p>
+            </div>
+        </section>
+
+        <!-- 6. قسم تقنية Basal-IQ ومنصة Tandem Source -->
+        <section id="basal-iq" class="py-16 sm:py-24 bg-gradient-to-b from-slate-900 to-medDark text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    <!-- بطاقة Basal-IQ -->
+                    <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/20 text-teal-300 text-xs font-bold border border-teal-400/30">
+                            تقنية الحماية التنبؤية
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold">كيف تعمل تقنية Basal-IQ؟</h3>
+                        <p class="text-slate-300 leading-relaxed">
+                            تقنية <strong class="text-white">Basal-IQ</strong> تعمل بالتكامل مع حساس السكر المستمر (مثل <strong class="text-teal-300">Dexcom G6 / G5</strong>) لتوقع هبوط السكر قبل حدوثه، وتقوم تلقائياً بإيقاف ضخ الأنسولين القاعدي مؤقتاً، ثم استئنافه عندما يعود السكر للارتفاع.
+                        </p>
+
+                        <!-- خط زمني مبسط -->
+                        <div class="space-y-4 pt-2">
+                            <div class="flex items-start gap-4 bg-white/5 rounded-2xl p-4">
+                                <div class="w-9 h-9 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center font-bold shrink-0">1</div>
+                                <div>
+                                    <div class="font-bold text-white">مراقبة مستمرة كل 5 دقائق</div>
+                                    <p class="text-sm text-slate-300 mt-0.5">تستقبل المضخة قراءة السكر واتجاهه من الحساس وتحلل التوقع للـ 30 دقيقة القادمة.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 bg-white/5 rounded-2xl p-4">
+                                <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center font-bold shrink-0">2</div>
+                                <div>
+                                    <div class="font-bold text-white">إيقاف تلقائي عند توقع الهبوط</div>
+                                    <p class="text-sm text-slate-300 mt-0.5">إذا توقعت انخفاض السكر دون 80 mg/dL (أو كانت القراءة حالياً أقل من 70 mg/dL)، تُوقف الضخ القاعدي مؤقتاً.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 bg-white/5 rounded-2xl p-4">
+                                <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold shrink-0">3</div>
+                                <div>
+                                    <div class="font-bold text-white">استئناف تلقائي وآمن</div>
+                                    <p class="text-sm text-slate-300 mt-0.5">بمجرد بدء ارتفاع قراءة السكر، تعيد المضخة ضخ الأنسولين القاعدي تلقائياً دون تدخل منك.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة Tandem Source -->
+                    <div class="bg-white text-slate-800 rounded-3xl p-8 space-y-6 shadow-2xl">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-medDark text-xs font-bold border border-blue-200">
+                            منصة البيانات والتقارير السحابية
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-medDark">منصة Tandem Source</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            منصة ويب رسمية تتيح لك ولطبيبك استعراض بيانات المضخة والحساس في تقارير واضحة وسهلة الفهم لتحسين خطة العلاج.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+                                <div class="font-bold text-medDark mb-1 flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-medTeal"></span>
+                                    النسخة الشخصية (للمريض)
+                                </div>
+                                <p class="text-sm text-slate-600">ارفع بيانات المضخة من منزلك، تابع نسبة الوقت داخل النطاق، وراجع أنماط الجرعات والهبوط.</p>
+                            </div>
+                            <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+                                <div class="font-bold text-medDark mb-1 flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-medDark"></span>
+                                    النسخة المهنية (للطبيب)
+                                </div>
+                                <p class="text-sm text-slate-600">ربط مباشر مع عيادة السكري لمشاركة التقارير قبل الموعد وتعديل الإعدادات بدقة.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-teal-50 rounded-2xl p-5 border border-teal-100 space-y-2">
+                            <div class="font-bold text-medDark text-sm">خطوات الربط السريعة:</div>
+                            <ol class="list-decimal list-inside text-sm text-slate-700 space-y-1.5">
+                                <li>أنشئ حساباً على منصة Tandem Source واختر نوع الحساب الشخصي.</li>
+                                <li>وصّل مضخة t:slim X2 بالكمبيوتر باستخدام كابل USB الأصلي.</li>
+                                <li>اتبع تعليمات أداة الرفع (Uploader) لإرسال البيانات للحساب.</li>
+                                <li>أدخل رمز العيادة (Clinic Code) لمشاركة التقارير مع فريقك الطبي.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. قسم الأسئلة الشائعة (Accordion) -->
+        <section id="faq" class="py-16 sm:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-teal-50 text-medTeal font-bold text-sm mb-3">إجابات سريعة</span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-medDark">الأسئلة الشائعة للمرضى</h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-lg">أبرز الاستفسارات اليومية حول التعامل مع المضخة في الحياة اليومية.</p>
+            </div>
+
+            <div class="space-y-4" id="faq-container">
+                <!-- سؤال 1 -->
+                <div class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="accordion-header w-full px-6 py-5 text-right flex justify-between items-center gap-4 focus:outline-none">
+                        <span class="font-bold text-medDark text-base sm:text-lg">هل يمكنني الاستحمام أو السباحة وأنا أرتدي المضخة؟</span>
+                        <svg class="accordion-icon w-5 h-5 text-medTeal shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-100 pt-4">
+                            المضخة مقاومة للماء برذاذ خفيف أو سقوط عرضي (تصنيف IPX7 حتى عمق 0.9 متر لمدة 30 دقيقة)، لكن <strong>لا يُنصح بالسباحة أو الاستحمام بها</strong>. يُفضل فصل الأنبوب عن الكانيولا وترك الغطاء الواقي على موقع الحقن، وإبقاء المضخة في مكان جاف.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- سؤال 2 -->
+                <div class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="accordion-header w-full px-6 py-5 text-right flex justify-between items-center gap-4 focus:outline-none">
+                        <span class="font-bold text-medDark text-base sm:text-lg">متى وكم مرة يجب شحن البطارية؟</span>
+                        <svg class="accordion-icon w-5 h-5 text-medTeal shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-100 pt-4">
+                            ينصح بشحن البطارية يومياً لمدة <strong>10 إلى 15 دقيقة</strong> (مثلاً أثناء الاستحمام أو الجلوس) باستخدام كابل USB المرفق. الشحن السريع القصير يحافظ على البطارية مشحونة بالكامل دون الحاجة لفصل المضخة لفترات طويلة.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- سؤال 3 -->
+                <div class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="accordion-header w-full px-6 py-5 text-right flex justify-between items-center gap-4 focus:outline-none">
+                        <span class="font-bold text-medDark text-base sm:text-lg">كل كم يوم يجب تغيير مجموعة التسريب والخرطوشة؟</span>
+                        <svg class="accordion-icon w-5 h-5 text-medTeal shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-100 pt-4">
+                            يجب تغيير مجموعة التسريب (الكانيولا والأنبوب) والخرطوشة كل <strong>2 إلى 3 أيام</strong> (48 إلى 72 ساعة كحد أقصى)، أو فور ملاحظة ارتفاع غير مبرر في السكر أو احمرار/ألم في موقع الحقن، وذلك لمنع الالتهابات وضعف امتصاص الأنسولين.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- سؤال 4 -->
+                <div class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="accordion-header w-full px-6 py-5 text-right flex justify-between items-center gap-4 focus:outline-none">
+                        <span class="font-bold text-medDark text-base sm:text-lg">ماذا أفعل عند السفر أو المرور بأجهزة الأشعة بالمطار؟</span>
+                        <svg class="accordion-icon w-5 h-5 text-medTeal shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-100 pt-4">
+                            <strong>لا تمرر المضخة أو الحساس عبر أجهزة الأشعة السينية (X-Ray) أو الماسح الضوئي الكامل للجسم.</strong> اطلب فحصاً يدوياً من أمن المطار واحمل معك تقريراً طبياً وأنسولين احتياطي (أقلام أو إبر) ومستلزمات إضافية في حقيبة اليد.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8. تذييل الصفحة وإخلاء المسؤولية الطبي -->
+    <footer class="bg-medDark text-slate-300 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-6 mb-8">
+                <div class="flex items-start gap-3">
+                    <svg class="w-6 h-6 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <div class="text-sm leading-relaxed">
+                        <strong class="text-white block mb-1">إخلاء مسؤولية طبي:</strong>
+                        هذا الموقع مُعدّ لأغراض التثقيف والتوعية الصحية فقط، ولا يُعدّ بديلاً عن استشارة الطبيب المعالج أو مثقف السكري أو الرجوع إلى أدلة المستخدم الرسمية للشركة المصنعة. في حالات الطوارئ أو الارتفاع/الانخفاض الشديد في سكر الدم، يرجى اتباع خطة الطوارئ الطبية الخاصة بك أو التواصل مع الطوارئ فوراً.
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-slate-400">
+                <div>الدليل التفاعلي لمضخة <span class="text-white font-semibold">Tandem t:slim X2</span> • Basal-IQ & Tandem Source</div>
+                <div>تصميم طبي تعليمي متجاوب باللغة العربية</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- كود JavaScript التفاعلي -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ---------------------------------------------------------
+            // 1. القائمة المتجاوبة للجوال
+            // ---------------------------------------------------------
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // ---------------------------------------------------------
+            // 2. خطوات التركيب والتشغيل التفاعلي
+            // ---------------------------------------------------------
+            const stepsData = [
+                {
+                    badge: 'الخطوة 1 من 4',
+                    subtitle: 'Load Cartridge',
+                    title: 'تجهيز وتعبئة الخرطوشة',
+                    instructions: [
+                        'اغسل يديك جيداً وجففهما، ثم تأكد من أن الأنسولين في درجة حرارة الغرفة.',
+                        'اسحب الهواء من الخرطوشة الجديدة باستخدام الإبرة المخصصة حتى لا تتجمع فقاعات الهواء.',
+                        'اسحب كمية الأنسولين المطلوبة (حتى 300 وحدة كحد أقصى) وتأكد من خلو المحقن من الفقاعات.',
+                        'أفرغ الأنسولين ببطء داخل منفذ التعبئة الأبيض بالخرطوشة، ثم ركّبها داخل المضخة حتى تسمع صوت التثبيت.'
+                    ],
+                    safety: 'لا تستخدم أبداً أنسولين منتهي الصلاحية أو عكر، وتأكد من عدم وجود فقاعات هواء داخل المحقن قبل التعبئة.',
+                    svg: `
+                        <svg viewBox="0 0 200 200" class="w-full h-full">
+                            <rect x="65" y="40" width="70" height="120" rx="14" fill="#FFFFFF" stroke="#0F2D4A" stroke-width="5"/>
+                            <rect x="75" y="75" width="50" height="75" rx="6" fill="#0D9488" fill-opacity="0.25"/>
+                            <rect x="75" y="105" width="50" height="45" rx="4" fill="#0D9488"/>
+                            <circle cx="100" cy="58" r="10" fill="#E2E8F0" stroke="#0F2D4A" stroke-width="3"/>
+                            <path d="M100 10 L100 46" stroke="#0D9488" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M90 22 L100 10 L110 22" fill="none" stroke="#0D9488" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="100" y="185" text-anchor="middle" font-size="13" font-weight="bold" fill="#0F2D4A">تعبئة الخرطوشة</text>
+                        </svg>
+                    `
+                },
+                {
+                    badge: 'الخطوة 2 من 4',
+                    subtitle: 'Fill Tubing',
+                    title: 'تركيب الأنبوب وتعبئته',
+                    instructions: [
+                        'اربط أنبوب مجموعة التسريب بوصلة الخرطوشة وأدرها بإحكام حتى تثبت.',
+                        'من شاشة المضخة، اختر: خيارات ← تحميل ← تعبئة الأنبوب (Fill Tubing).',
+                        'تأكد أن الأنبوب غير موصول بجسمك أثناء التعبئة، ثم اضغط مطولاً على زر البدء.',
+                        'راقب الأنبوب حتى تخرج 3 قطرات أنسولين واضحة من طرف الأنبوب، ثم أوقف التعبئة.'
+                    ],
+                    safety: 'لا تقم أبداً بتعبئة الأنبوب (Fill Tubing) والأنبوب متصل بجسمك؛ لأن ذلك قد يؤدي إلى ضخ كمية كبيرة من الأنسولين.',
+                    svg: `
+                        <svg viewBox="0 0 200 200" class="w-full h-full">
+                            <rect x="35" y="55" width="50" height="90" rx="10" fill="#0F2D4A"/>
+                            <rect x="42" y="65" width="36" height="50" rx="4" fill="#14B8A6" fill-opacity="0.3"/>
+                            <path d="M85 100 C115 100, 115 55, 145 55 C165 55, 165 135, 140 135" fill="none" stroke="#0D9488" stroke-width="6" stroke-linecap="round"/>
+                            <circle cx="136" cy="148" r="5" fill="#0D9488"/>
+                            <circle cx="136" cy="162" r="3.5" fill="#14B8A6"/>
+                            <text x="100" y="185" text-anchor="middle" font-size="13" font-weight="bold" fill="#0F2D4A">تعبئة الأنبوب</text>
+                        </svg>
+                    `
+                },
+                {
+                    badge: 'الخطوة 3 من 4',
+                    subtitle: 'Fill Cannula',
+                    title: 'إدخال مجموعة التسريب وتعبئة الكانيولا',
+                    instructions: [
+                        'نظف موقع الحقن المختار بمسحة كحول واتركه يجف تماماً.',
+                        'أدخل مجموعة التسريب باستخدام أداة الإدخال، وتأكد من التصاق اللاصق جيداً بالجلد.',
+                        'من شاشة المضخة، اختر: تعبئة الكانيولا (Fill Cannula) وحدد الكمية المناسبة (عادة 0.3 إلى 0.7 وحدة حسب النوع).',
+                        'اضغط على "بدء" وانتظر اكتمال التعبئة بنجاح.'
+                    ],
+                    safety: 'احرص على تدوير موقع الحقن في كل مرة، وتجنب المناطق التي بها ندبات أو شد أو قرب السرة بمسافة تقل عن 5 سم.',
+                    svg: `
+                        <svg viewBox="0 0 200 200" class="w-full h-full">
+                            <path d="M25 120 Q100 105 175 120 L175 155 L25 155 Z" fill="#E2E8F0"/>
+                            <path d="M25 120 Q100 105 175 120" fill="none" stroke="#94A3B8" stroke-width="3"/>
+                            <rect x="70" y="96" width="60" height="20" rx="8" fill="#FFFFFF" stroke="#0F2D4A" stroke-width="4"/>
+                            <line x1="100" y1="116" x2="100" y2="146" stroke="#0D9488" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M100 50 L100 84" stroke="#0D9488" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M90 74 L100 86 L110 74" fill="none" stroke="#0D9488" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="100" y="185" text-anchor="middle" font-size="13" font-weight="bold" fill="#0F2D4A">تثبيت وتعبئة الكانيولا</text>
+                        </svg>
+                    `
+                },
+                {
+                    badge: 'الخطوة 4 من 4',
+                    subtitle: 'Resume Insulin',
+                    title: 'بدء ضخ الأنسولين ومراقبة الحالة',
+                    instructions: [
+                        'بعد الانتهاء من تعبئة الكانيولا، تأكد من ظهور خيار استئناف الضخ (Resume Insulin).',
+                        'اضغط على تأكيد لتبدأ المضخة في ضخ الأنسولين القاعدي تلقائياً.',
+                        'تحقق من الشاشة الرئيسية أن مستوى الخرطوشة ومستوى البطارية وحالة الحساس ظاهرة بشكل صحيح.',
+                        'يُنصح بفحص سكر الدم بعد ساعة إلى ساعتين من تغيير مجموعة التسريب للتأكد من سلامة الامتصاص.'
+                    ],
+                    safety: 'في حال ارتفاع السكر بشكل غير متوقع بعد تركيب مجموعة جديدة، افحص الموقع والأنبوب للتأكد من عدم وجود تسريب أو التواء.',
+                    svg: `
+                        <svg viewBox="0 0 200 200" class="w-full h-full">
+                            <circle cx="100" cy="95" r="52" fill="#0D9488" fill-opacity="0.15" stroke="#0D9488" stroke-width="4"/>
+                            <circle cx="100" cy="95" r="36" fill="#0D9488"/>
+                            <path d="M84 95 L95 106 L118 82" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="100" y="185" text-anchor="middle" font-size="13" font-weight="bold" fill="#0F2D4A">جاهز • ضخ الأنسولين نشط</text>
+                        </svg>
+                    `
+                }
+            ];
+
+            let currentStep = 0;
+            const stepBtns = document.querySelectorAll('.step-btn');
+            const progressBar = document.getElementById('step-progress-bar');
+            const prevBtn = document.getElementById('prev-step-btn');
+            const nextBtn = document.getElementById('next-step-btn');
+
+            function renderStep(index) {
+                currentStep = index;
+                const data = stepsData[index];
+
+                document.getElementById('step-badge').textContent = data.badge;
+                document.getElementById('step-subtitle').textContent = data.subtitle;
+                document.getElementById('step-title').textContent = data.title;
+                document.getElementById('step-safety').textContent = data.safety;
+                document.getElementById('step-svg-container').innerHTML = data.svg;
+
+                const listEl = document.getElementById('step-instructions');
+                listEl.innerHTML = data.instructions.map((item, i) => `
+                    <li class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-teal-50 text-medTeal font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 border border-teal-200">${i + 1}</span>
+                        <span>${item}</span>
+                    </li>
+                `).join('');
+
+                // تحديث شريط التقدم
+                progressBar.style.width = `${(index / (stepsData.length - 1)) * 100}%`;
+
+                // تحديث ألوان الأزرار
+                stepBtns.forEach((btn, i) => {
+                    const circle = btn.querySelector('.step-circle');
+                    const label = btn.querySelector('span');
+                    if (i < index) {
+                        circle.className = 'step-circle w-12 h-12 rounded-2xl bg-medTeal text-white font-extrabold flex items-center justify-center shadow-sm border-4 border-white transition-all';
+                        if (label) label.className = 'text-xs sm:text-sm font-bold text-medTeal mt-2 hidden sm:block';
+                    } else if (i === index) {
+                        circle.className = 'step-circle w-12 h-12 rounded-2xl bg-medDark text-white font-extrabold flex items-center justify-center shadow-md border-4 border-white scale-110 transition-all';
+                        if (label) label.className = 'text-xs sm:text-sm font-bold text-medDark mt-2 hidden sm:block';
+                    } else {
+                        circle.className = 'step-circle w-12 h-12 rounded-2xl bg-slate-200 text-slate-600 font-extrabold flex items-center justify-center shadow-sm border-4 border-white transition-all';
+                        if (label) label.className = 'text-xs sm:text-sm font-semibold text-slate-500 mt-2 hidden sm:block';
+                    }
+                });
+
+                prevBtn.disabled = index === 0;
+                nextBtn.textContent = index === stepsData.length - 1 ? 'العودة للبداية' : 'التالي';
+            }
+
+            stepBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    renderStep(parseInt(btn.dataset.step));
+                });
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentStep > 0) renderStep(currentStep - 1);
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (currentStep < stepsData.length - 1) {
+                    renderStep(currentStep + 1);
+                } else {
+                    renderStep(0);
+                }
+            });
+
+            renderStep(0);
+
+            // ---------------------------------------------------------
+            // 3. خريطة مواقع الحقن التفاعلية
+            // ---------------------------------------------------------
+            const sitesData = {
+                abdomen: {
+                    title: 'البطن (Abdomen)',
+                    speedBadge: 'امتصاص سريع',
+                    speedClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                    absorption: 'الأسرع والأكثر استقراراً لامتصاص الأنسولين على مدار اليوم.',
+                    distance: 'ابتعد مسافة لا تقل عن 5 سم (حوالي عرض إصبعين إلى ثلاثة أصابع) عن السرة وخط الحزام.',
+                    rotation: 'قسّم البطن إلى مناطق تخيلية (يمين/يسار، أعلى/أسفل) وانتقل مسافة لا تقل عن 2.5 سم عن الموقع السابق في كل تغيير.',
+                    avoid: 'تجنب المناطق القريبة من الندبات الجراحية، أو الجلد المتهيج، أو منطقة الاحتكاك المباشر مع حزام البنطال.'
+                },
+                buttocks: {
+                    title: 'أعلى الأرداف / أسفل الظهر',
+                    speedBadge: 'امتصاص بطيء ومتوازن',
+                    speedClass: 'bg-blue-50 text-blue-700 border-blue-200',
+                    absorption: 'امتصاص أبطأ قليلاً وأكثر هدوءاً، ومناسب جداً للأشخاص النحيفين أو الأطفال.',
+                    distance: 'ضع مجموعة التسريب في الجزء العلوي الخارجي من الأرداف (منطقة النسيج الدهني) وليس في وسط الظهر.',
+                    rotation: 'بدّل بين الجانب الأيمن والأيسر في كل تغيير مع الابتعاد عن الموقع السابق بمسافة كافية.',
+                    avoid: 'تجنب الجلوس المباشر على الكانيولا أو وضعها على منطقة تحتك بشدة بالمقعد أو الملابس الضيقة.'
+                },
+                thighs: {
+                    title: 'الفخذين (Thighs)',
+                    speedBadge: 'امتصاص متوسط',
+                    speedClass: 'bg-amber-50 text-amber-700 border-amber-200',
+                    absorption: 'امتصاص متوسط السرعة، وقد يصبح أسرع أثناء ممارسة المشي أو الجري أو التمارين الرياضية.',
+                    distance: 'الجزء الأمامي الخارجي من منتصف الفخذ، بعيداً عن الركبة وأعلى الفخذ.',
+                    rotation: 'تناوب بين الفخذ الأيمن والأيسر ووزّع المواقع عمودياً بمسافات متباعدة لتجنب تكتل الدهون.',
+                    avoid: 'تجنب الفخذ الداخلي بسبب الاحتكاك، أو قبل التمارين العنيفة التي تعتمد على عضلات الساق بشكل مكثف.'
+                },
+                arms: {
+                    title: 'خلف الذراعين (Upper Arms)',
+                    speedBadge: 'امتصاص متوسط إلى سريع',
+                    speedClass: 'bg-teal-50 text-teal-700 border-teal-200',
+                    absorption: 'امتصاص جيد ومتوسط السرعة في النسيج الدهني الخلفي للذراع.',
+                    distance: 'المنطقة الخلفية من أعلى الذراع بين الكتف والمرفق (في الجزء الأكثر امتلاءً).',
+                    rotation: 'بدّل بين الذراع الأيمن والأيسر واحرص على إبقاء الأنبوب مثبتاً تحت الملابس حتى لا ينشد.',
+                    avoid: 'تجنب وضع الكانيولا فوق العضلة مباشرة أو في جانب الذراع الذي تنام عليه غالباً.'
+                }
+            };
+
+            function selectSite(siteKey) {
+                const info = sitesData[siteKey];
+                if (!info) return;
+
+                document.getElementById('site-title').textContent = info.title;
+                const badge = document.getElementById('site-speed-badge');
+                badge.textContent = info.speedBadge;
+                badge.className = `px-3.5 py-1.5 rounded-full text-xs font-bold border ${info.speedClass}`;
+
+                document.getElementById('site-absorption').textContent = info.absorption;
+                document.getElementById('site-distance').textContent = info.distance;
+                document.getElementById('site-rotation').textContent = info.rotation;
+                document.getElementById('site-avoid').textContent = info.avoid;
+
+                // تحديث تلوين مناطق SVG
+                document.querySelectorAll('.body-hotspot').forEach(el => {
+                    if (el.dataset.site === siteKey) {
+                        el.classList.add('active');
+                    } else {
+                        el.classList.remove('active');
+                    }
+                });
+
+                // تحديث أزرار الجوال
+                document.querySelectorAll('.site-pill').forEach(btn => {
+                    if (btn.dataset.site === siteKey) {
+                        btn.className = 'site-pill px-4 py-2 rounded-xl text-sm font-bold bg-medDark text-white transition-colors';
+                    } else {
+                        btn.className = 'site-pill px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-medTeal transition-colors';
+                    }
+                });
+            }
+
+            document.querySelectorAll('[data-site]').forEach(el => {
+                el.addEventListener('click', () => selectSite(el.dataset.site));
+            });
+
+            selectSite('abdomen');
+
+            // ---------------------------------------------------------
+            // 4. دليل الإنذارات والتنبيهات القابل للبحث والفلترة
+            // ---------------------------------------------------------
+            const alarmsData = [
+                {
+                    id: 1,
+                    category: 'critical',
+                    severity: 'حرج • إيقاف الضخ',
+                    severityColor: 'bg-rose-100 text-rose-700 border-rose-200',
+                    name: 'إنذار انسداد (Occlusion Alarm)',
+                    meaning: 'توقفت المضخة عن ضخ الأنسولين بسبب وجود انسداد في الأنبوب أو الكانيولا.',
+                    steps: [
+                        'تحقق من أن الأنبوب غير ملتوٍ أو مضغوط تحت الملابس.',
+                        'افحص موقع الحقن للتأكد من عدم خروج الكانيولا أو وجود احمرار.',
+                        'غيّر مجموعة التسريب والأنبوب فوراً، وافحص سكر الدم.'
+                    ],
+                    icon: `<svg class="w-6 h-6 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>`
+                },
+                {
+                    id: 2,
+                    category: 'power',
+                    severity: 'حرج • نفاد الخرطوشة',
+                    severityColor: 'bg-rose-100 text-rose-700 border-rose-200',
+                    name: 'الخرطوشة فارغة (Empty Cartridge)',
+                    meaning: 'لا يوجد أنسولين متبقٍ داخل الخرطوشة وتوقف الضخ تماماً.',
+                    steps: [
+                        'اقرأ التنبيه واضغط موافق لإيقاف الصوت.',
+                        'قم بتجهيز خرطوشة جديدة وتعبئتها فوراً.',
+                        'استأنف ضخ الأنسولين وتحقق من قراءة السكر.'
+                    ],
+                    icon: `<svg class="w-6 h-6 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>`
+                },
+                {
+                    id: 3,
+                    category: 'power',
+                    severity: 'تنبيه • طاقة',
+                    severityColor: 'bg-amber-100 text-amber-800 border-amber-200',
+                    name: 'البطارية منخفضة (Low Power)',
+                    meaning: 'نسبة شحن بطارية المضخة منخفضة وتحتاج إلى شحن قريباً.',
+                    steps: [
+                        'قم بتوصيل المضخة بكابل الشحن USB الأصلي.',
+                        'تأكد من ظهور رمز البرق الأخضر بجانب البطارية.',
+                        'اتركها تشحن حتى تعود لنسبة آمنة.'
+                    ],
+                    icon: `<svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`
+                },
+                {
+                    id: 4,
+                    category: 'cgm',
+                    severity: 'رمز الحساس • CGM',
+                    severityColor: 'bg-teal-100 text-teal-800 border-teal-200',
+                    name: 'خارج النطاق (Out of Range)',
+                    meaning: 'فُقد الاتصال مؤقتاً بين المضخة وجهاز الإرسال الخاص بحساس السكر.',
+                    steps: [
+                        'قرّب المضخة من نفس جانب الجسم الذي يوجد به الحساس.',
+                        'انتظر من 5 إلى 15 دقيقة لاستعادة الاتصال التلقائي.',
+                        'افحص سكر الدم بجهاز القياس اليدوي إذا استمر الانقطاع.'
+                    ],
+                    icon: `<svg class="w-6 h-6 text-medTeal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>`
+                },
+                {
+                    id: 5,
+                    category: 'alert',
+                    severity: 'تنبيه • أمان',
+                    severityColor: 'bg-amber-100 text-amber-800 border-amber-200',
+                    name: 'الأنسولين متوقف (Resume Insulin Alert)',
+                    meaning: 'تذكير بأنك أوقفت ضخ الأنسولين يدوياً ولم يتم استئنافه بعد.',
+                    steps: [
+                        'اضغط على موافق في الشاشة.',
+                        'إذا انتهيت من السباحة أو التبديل، أعد توصيل الأنبوب واستأنف الضخ.',
+                        'لا تترك الضخ متوقفاً لفترة طويلة دون خطة طبية.'
+                    ],
+                    icon: `<svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+                },
+                {
+                    id: 6,
+                    category: 'cgm',
+                    severity: 'رمز Basal-IQ',
+                    severityColor: 'bg-blue-100 text-blue-800 border-blue-200',
+                    name: 'إيقاف تلقائي للوقاية من الهبوط',
+                    meaning: 'أوقفت تقنية Basal-IQ الضخ القاعدي مؤقتاً لتوقع انخفاض السكر.',
+                    steps: [
+                        'لا داعي للقلق؛ فهذه هي وظيفة الحماية التلقائية.',
+                        'راقب قراءات السكر، وإذا شعرت بأعراض الهبوط تناول كربوهيدرات سريعة الامتصاص.',
+                        'سيعود الضخ تلقائياً فور بدء ارتفاع السكر.'
+                    ],
+                    icon: `<svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>`
+                }
+            ];
+
+            let activeFilter = 'all';
+            const searchInput = document.getElementById('alarm-search');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const alarmsGrid = document.getElementById('alarms-grid');
+            const noAlarmsMsg = document.getElementById('no-alarms-msg');
+
+            function renderAlarms() {
+                const query = searchInput.value.trim().toLowerCase();
+                const filtered = alarmsData.filter(item => {
+                    const matchesFilter = activeFilter === 'all' || item.category === activeFilter;
+                    const matchesQuery = !query ||
+                        item.name.toLowerCase().includes(query) ||
+                        item.meaning.toLowerCase().includes(query) ||
+                        item.severity.toLowerCase().includes(query);
+                    return matchesFilter && matchesQuery;
+                });
+
+                if (filtered.length === 0) {
+                    alarmsGrid.innerHTML = '';
+                    noAlarmsMsg.classList.remove('hidden');
+                    return;
+                }
+
+                noAlarmsMsg.classList.add('hidden');
+                alarmsGrid.innerHTML = filtered.map(item => `
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0">
+                                    ${item.icon}
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-bold border ${item.severityColor}">${item.severity}</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-medDark mb-2">${item.name}</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">${item.meaning}</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                            <div class="text-xs font-bold text-medDark mb-2">خطوات الحل الفورية:</div>
+                            <ul class="space-y-1.5 text-xs text-slate-700 list-disc list-inside leading-relaxed">
+                                ${item.steps.map(step => `<li>${step}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            searchInput.addEventListener('input', renderAlarms);
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeFilter = btn.dataset.filter;
+                    filterBtns.forEach(b => {
+                        b.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-medTeal transition-colors';
+                    });
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-medDark text-white shadow-sm transition-colors';
+                    renderAlarms();
+                });
+            });
+
+            renderAlarms();
+
+            // ---------------------------------------------------------
+            // 5. الأسئلة الشائعة (Accordion)
+            // ---------------------------------------------------------
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                header.addEventListener('click', () => {
+                    const isOpen = item.classList.contains('open');
+                    accordionItems.forEach(i => i.classList.remove('open'));
+                    if (!isOpen) item.classList.add('open');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
